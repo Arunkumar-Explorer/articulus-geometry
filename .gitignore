@@ -1,0 +1,12 @@
+/Assignment.zip
+/Assignment/
+/source/
+/build/
+/review/
+/*.zip
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.sdf
+*.suo

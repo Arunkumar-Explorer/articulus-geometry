@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid Lab · Interactive C++ Geometry</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="geometry.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <strong><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M18 0v36M0 18h36" stroke-width="1.4"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>Grid Lab</strong>
+  <a href="https://github.com/Arunkumar-Explorer/articulus-geometry" target="_blank" rel="noopener">View on GitHub ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="tools">
+    <nav aria-label="Mode"><button id="draw" aria-pressed="true">Draw a circle</button><button id="fit" aria-pressed="false">Fit points</button></nav>
+    <h1 id="title">Circle rasterization</h1>
+    <p id="help">Drag from any center to the edge of your circle. Release to highlight the nearest grid points.</p>
+    <div id="actions" hidden>
+      <button id="circle">Fit circle <kbd>G</kbd></button>
+      <button id="ellipse">Fit ellipse <kbd>E</kbd></button>
+    </div>
+    <div class="row"><button id="sample">Load example</button><button id="clear">Clear <kbd>C</kbd></button></div>
+    <div id="notice" role="status">Loading the C++ geometry engine…</div>
+    <dl id="measure"></dl>
+    <p class="unit">One unit is the gap between adjacent dots.</p>
+  </section>
+  <section class="board" aria-label="Interactive grid">
+    <canvas id="grid" width="1050" height="1050" aria-label="20 by 20 grid. Drag to draw, or choose Fit points and select dots."></canvas>
+    <div class="legend"><span id="line">Original circle</span><span id="bounds">Inner &amp; outer bounds</span><span id="dots">Samples</span></div>
+  </section>
+</main>
+<footer class="wrap"><span>Arunkumar &nbsp; / &nbsp; C++ · WebAssembly</span><a href="https://github.com/Arunkumar-Explorer/articulus-geometry/blob/main/Articulus/Documentation/Algorithms.md" target="_blank" rel="noopener">How it works ↗</a></footer>
+</body>
+</html>

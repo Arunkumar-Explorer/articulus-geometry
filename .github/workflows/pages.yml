@@ -1,0 +1,37 @@
+name: Test geometry and publish demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run native tests and build WebAssembly
+        run: |
+          cd Articulus
+          geometry=(-std=c++11 -ICommon -IProblem1 -IProblem2 Problem1/Raster.cpp Problem2/CircleFit.cpp Problem2/EllipseFit.cpp)
+          g++ -O2 "${geometry[@]}" Tests/GeometryTests.cpp -o /tmp/geometry-tests
+          /tmp/geometry-tests
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends emscripten
+          em++ -O3 "${geometry[@]}" ../web/bridge.cpp --no-entry -sMODULARIZE=1 -sEXPORT_NAME=Geometry -sENVIRONMENT=web -o ../web/public/geometry.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/public
+      - id: deployment
+        uses: actions/deploy-pages@v4
